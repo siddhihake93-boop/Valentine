@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Siddhi ❤️ Rahul</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758f, #ffb199);
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  width: 330px;
+  margin: 100px auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  position: relative;
+  z-index: 2;
+}
+
+h2 { color: #ff4d6d; }
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.yes { background: #ff4d6d; color: white; }
+.no { background: #adb5bd; color: white; position: absolute; }
+.option { background: #ff758f; color: white; }
+
+img {
+  width: 100%;
+  border-radius: 18px;
+  margin-top: 15px;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic background music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box" id="step1">
+  <h2>Rahul 💖<br>Will you be my Valentine?</h2>
+  <button class="yes" onclick="yesClicked()">Yes 😘</button>
+  <button class="no" id="noBtn" onmouseover="moveNo()">No 🙃</button>
+</div>
+
+<div class="box" id="step2" style="display:none;">
+  <h2>Yayyy! ❤️<br>What should we do?</h2>
+  <button class="option" onclick="dateFixed('Netflix & Chill 🍿')">Netflix & Chill</button>
+  <button class="option" onclick="dateFixed('Go out for Dinner 🍽️')">Go out for Dinner</button>
+</div>
+
+<div class="box" id="step3" style="display:none;">
+  <h2>💘 DATE FIXED 💘</h2>
+  <p><b>14th February</b></p>
+  <p id="choiceText"></p>
+  <p>Rahul ❤️ Siddhi</p>
+  <p>Scan or wait for surprise 😏</p>
+</div>
+
+<div class="box" id="step4" style="display:none;">
+  <h2>Forever Us 💕</h2>
+  <img src="couple.jpg" alt="Rahul & Siddhi">
+  <p>Love you always,<br><b>Siddhi ❤️</b></p>
+</div>
+
+<script>
+function yesClicked() {
+  step1.style.display = "none";
+  step2.style.display = "block";
+}
+
+function moveNo() {
+  noBtn.style.left = Math.random()*260 + "px";
+  noBtn.style.top  = Math.random()*150 + "px";
+}
+
+function dateFixed(choice) {
+  step2.style.display = "none";
+  step3.style.display = "block";
+  choiceText.innerHTML = choice;
+
+  setTimeout(() => {
+    step3.style.display = "none";
+    step4.style.display = "block";
+  }, 4000);
+}
+
+// Floating hearts
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (Math.random()*20+15)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}, 400);
+</script>
+
+</body>
+</html>
